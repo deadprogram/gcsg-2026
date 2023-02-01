@@ -1,11 +1,17 @@
-connect:
-	cd ./demo/connect; tinygo flash -size short -target=arduino-nano33 .; cd ../..
+camera:
+	cd ./demo/showvideo; go run . 2; cd ../..
 
-webclient:
-	cd ./demo/webclient; tinygo flash -size short -target=wioterminal .; cd ../..
+blinky:
+	cd ./demo/blinky; tinygo flash -size short -target=pico .; cd ../..
 
-mqttclient:
-	cd ./demo/mqttclient; tinygo flash -size short -target=pyportal .; cd ../..
+sx126x:
+	cd ./demo/sx126x; tinygo flash -size short -target=pico -monitor .; cd ../..
+
+yobadge:
+	cd ./demo/yobadge; tinygo flash -size short -target=pybadge .; cd ../..
+
+lorawan:
+	cd ./demo/lorawan; tinygo flash -size short -target=lorae5 -monitor .; cd ../..
 
 flightbadge:
 	cd ./demo/flightbadge; tinygo flash -size short -target=pybadge .; cd ../..
