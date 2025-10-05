@@ -1,11 +1,7 @@
-# Go Further Without Wires
+# That Machine Always Lies
 
-## FOSDEM 2022
+## GoLab 2025
 
-View slides online at https://deadprogram.github.io/fosdem-2022
-
-Copyright 2018-2022 Ron Evans.
+Copyright 2018-2025 Ron Evans.
 
 Other included content copyright of their respective holders.
-
-Have fun!
