@@ -1,0 +1,21 @@
+[main]
+logging = "warn"
+source = "udp://127.0.0.1:6789"
+capture = "ffmpeg"
+cuda-enable = true
+datastorage = "boltdb"
+width = 960
+height = 720
+
+[processing]
+pipeline = [
+    "facedetectyn.wasm",
+    "face-counter.wasm",
+    "faceblur.wasm"
+]
+
+[models]
+download = true
+
+[configuration]
+detect-draw-faces="false"

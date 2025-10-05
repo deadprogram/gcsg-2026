@@ -1,0 +1,8 @@
+graph TD
+    AS(Application Server) <--> |IP network|NS
+    NS(Network Server) <--> |IP network|G
+    JS(Join Server) <--> |IP network|G
+    G(LoRa Gateway) <--> |LoRa network| AD[Device]
+    G <--> |LoRa Network| BD[Device]
+    G <--> |LoRa Network| CD[Device]
+    NS <--> |IP network|JS(Join Server)

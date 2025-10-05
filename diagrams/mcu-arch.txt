@@ -1,0 +1,3 @@
+graph TD
+    A[Microcontroller] -->|Serial Peripheral Interface - SPI| B(LoRa chipset e.g. SX1262)
+    B --> Antenna
