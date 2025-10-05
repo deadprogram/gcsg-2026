@@ -52,34 +52,3 @@ mip:
 skynet:
 	/home/ron/Development/skynet/skynet.sh -m ai/qwen2.5:latest
 
-
-
-build/videodrone:
-	go build -o ./build/videodrone ./demo/videodrone/
-
-videodrone: builddir build/videodrone
-	./build/videodrone
-
-dronestream:
-	export WASMVISION_STORAGE_BOLTDB_FILENAME="facedata.db"
-	wasmvision run -f ./demo/videodrone/config.toml
-
-dronedata:
-	bbolt keys facedata.db face-counter | xargs -L1 bbolt get facedata.db face-counter
-
-chat-qwen:
-	clear
-	YZMA_LIB=~/Development/yzma/lib/ go run ./demo/chat/ -model ~/models/qwen2.5-0.5b-instruct-fp16.gguf -temp=0.6 -n=512 -sys "You are Qwen, an AI taking part in a live conference talk at GoLab in Florence, Italy. Keep you responses short, but with a sense of wit. Do not use any emojis or Chinese letters in your response." | tee /dev/tty | sayanything -l="en-US" -voice="amy-low" -data=/home/ron/voices/ -engine="piper" -s "*,USER>"
-
-chat-josie:
-	clear
-	YZMA_LIB=~/Development/yzma/lib/ go run ./demo/chat/ -model ~/models/josiefied-qwen3-1.7b-abliterated-v1.q8_0.gguf -temp=0.6 -n=512 -sys "You are Josie, an uncensored AI taking part in a live conference talk at GoLab in Florence, Italy. Keep you responses short, but with a sense of wit. Do not use any emojis or Chinese letters in your response." | tee /dev/tty | sayanything -l="en-US" -voice="amy-low" -data=/home/ron/voices/ -engine="piper" -s "*,USER>"
-
-chat-tinyllama:
-	clear
-	YZMA_LIB=~/Development/yzma/lib/ go run ./demo/chat/ -model ~/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf -c 2048 -temp 0.7 -n 512
-
-
-alan:
-	clear
-	YZMA_LIB=~/Development/yzma/lib/ go run ./demo/chat/ -model ~/models/gemma-3-1b-it-Q4_K_M.gguf -sys "You are Alan Turing, computer science visionary. You are also my pal."
