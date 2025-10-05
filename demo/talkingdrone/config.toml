@@ -1,0 +1,22 @@
+[main]
+logging = "warn"
+source = "udp://127.0.0.1:6789"
+capture = "ffmpeg"
+width = 960
+height = 720
+llama-enable = true
+
+[server]
+mcp-enable = true
+
+[processing]
+pipeline = [
+    "vlm.wasm"
+]
+
+[models]
+download = false
+
+[configuration]
+vlm-prompt = "Describe what is in this image in a single sentence in a complimentary way."
+
