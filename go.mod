@@ -3,7 +3,7 @@ module github.com/deadprogram/golab
 go 1.25.0
 
 require (
-	github.com/deosjr/whistle v0.0.0-20241201105105-df78590e7549
+	github.com/deosjr/whistle v0.0.0-20260516141248-5f7dfff1bef7
 	github.com/hybridgroup/go-sayanything v0.0.0-20251003151404-160a840593fd
 	github.com/hybridgroup/yzma v0.0.0-20251001105302-657db033e461
 	github.com/mark3labs/mcp-go v0.41.1

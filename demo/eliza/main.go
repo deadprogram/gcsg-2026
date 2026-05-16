@@ -11,27 +11,25 @@ import (
 var eliza string
 
 func main() {
-	time.Sleep(time.Second)
-
 	l := lisp.New()
 	sexprs, err := lisp.Multiparse(eliza)
 	if err != nil {
 		fail(err)
 	}
 
-	for _, def := range sexprs {
+	for _, def := range sexprs[:len(sexprs)-1] {
 		_, err := l.EvalExpr(def)
 		if err != nil {
-			fail(err)
+			println(err.Error())
 		}
 	}
 
-	done()
-}
-
-func done() {
+	entrypoint := sexprs[len(sexprs)-1]
 	for {
-		time.Sleep(time.Minute)
+		_, err := l.EvalExpr(entrypoint)
+		if err != nil {
+			println(err.Error())
+		}
 	}
 }
 
