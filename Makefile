@@ -11,7 +11,7 @@ showvideo:
 
 eliza:
 	clear
-	go run ./demo/eliza | tee /dev/tty | sam --mouth 145 --throat 145 --pitch 42 --speed 82 -p -s "(),eliza>"
+	go run ./demo/eliza | tee /dev/tty | sayanything --engine sam --mouth 145 --throat 145 --pitch 42 --speed 82 -s "(),eliza>"
 
 hellocode:
 	go build -o ./build/hello ./demo/hello/

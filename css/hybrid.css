@@ -15,6 +15,18 @@
   vertical-align: middle;
 }
 
+.reveal .slides > section.diagram-slide {
+  height: 720px;
+  box-sizing: border-box;
+}
+
+.reveal .diagram-caption {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+}
+
 .reveal pre code {
   background: #FFFFFF;
   max-height: 700px;
