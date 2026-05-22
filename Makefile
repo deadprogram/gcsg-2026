@@ -9,6 +9,9 @@ builddir:
 showvideo:
 	wasmvision run -p hello -logging=error --source 2 -w 800
 
+hello:
+	whistle ./demo/eliza/hello.lisp
+
 eliza:
 	clear
 	go run ./demo/eliza | tee /dev/tty | sayanything --engine sam --mouth 145 --throat 145 --pitch 42 --speed 82 -s "(),eliza>"
